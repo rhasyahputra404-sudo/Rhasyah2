@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulir Pendaftaran Pasien</title>
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: #f4f6ff;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: #6c63ff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      color: white;
+    }
+
+    .navbar a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+      transition: 0.3s;
+    }
+
+    .navbar a:hover {
+      color: #ffdf6c;
+    }
+
+    .navbar-logo {
+      font-weight: bold;
+      font-size: 20px;
+    }
+
+    /* Formulir */
+    .Formulir {
+      max-width: 600px;
+      margin: 40px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .Formulir h1 {
+      text-align: center;
+      color: #6c63ff;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin: 10px 0 5px;
+      font-weight: 500;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: #6c63ff;
+    }
+
+    button {
+      background: #6c63ff;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 15px;
+      width: 100%;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #5249d8;
+    }
+
+    /* Output hasil */
+    #gatau {
+      max-width: 600px;
+      margin: 30px auto;
+      background-color: #ffffff;
+      border-left: 6px solid #6c63ff;
+      padding: 20px 30px;
+      border-radius: 8px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      color: #333;
+      display: none;
+    }
+
+    #gatau h2 {
+      margin-top: 0;
+      color: #6c63ff;
+      font-size: 20px;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 10px;
+    }
+
+    #gatau p {
+      margin: 8px 0;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="#" class="navbar-logo">Rumah Sakit</a>
+    <div class="navbar-nav">
+      <a href="Home.html">Home</a>
+      <a href="Tentang Kami.html">Tentang Kami</a>
+      <a href="Layanan.html">Layanan</a>
+      <a href="Kontak.html">Kontak</a>
+      <a href="Raisya.html">Biodata</a>
+    </div>
+  </nav>
+
+  <!-- Formulir -->
+  <div class="Formulir">
+    <h1>Formulir Pendaftaran Pasien</h1>
+    <form id="FormSaya">
+      <label for="nama">Nama Lengkap:</label>
+      <input type="text" id="nama" required>
+
+      <label for="umur">Umur:</label>
+      <input type="number" id="umur" required min="1" max="120">
+
+      <label for="berat">Berat Badan (kg):</label>
+      <input type="number" id="berat" required min="1" max="300">
+
+      <label for="alamat">Alamat:</label>
+      <textarea id="alamat" rows="3" required></textarea>
+
+      <label for="hp">No. HP:</label>
+      <input type="text" id="hp" required pattern="[0-9]+" title="Hanya angka yang diperbolehkan">
+
+      <label for="hpDarurat">No. HP Darurat:</label>
+      <input type="text" id="hpDarurat" required pattern="[0-9]+" title="Hanya angka yang diperbolehkan">
+
+      <label for="ktp">No. KTP:</label>
+      <input type="text" id="ktp" required pattern="[0-9]{16}" title="Harus 16 digit angka">
+
+      <label for="penyakit">Penyakit:</label>
+      <select id="penyakit" required>
+        <option value="">-- Pilih Penyakit --</option>
+        <option value="Demam">Demam</option>
+        <option value="Batuk">Batuk</option>
+        <option value="Flu">Flu</option>
+        <option value="Asma">Asma</option>
+        <option value="Diare">Diare</option>
+        <option value="Hipertensi">Hipertensi</option>
+        <option value="Diabetes">Diabetes</option>
+        <option value="Migrain">Migrain</option>
+      </select>
+
+      <button type="submit">Kirim</button>
+    </form>
+  </div>
+
+  <!-- Output -->
+  <div id="gatau"></div>
+
+  <!-- Script -->
+  <script>
+    const form = document.getElementById("FormSaya");
+    const hasil = document.getElementById("gatau");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const nama = document.getElementById("nama").value;
+      const umur = document.getElementById("umur").value;
+      const berat = document.getElementById("berat").value;
+      const alamat = document.getElementById("alamat").value;
+      const hp = document.getElementById("hp").value;
+      const hpDarurat = document.getElementById("hpDarurat").value;
+      const ktp = document.getElementById("ktp").value;
+      const penyakit = document.getElementById("penyakit").value;
+
+      hasil.style.display = "block";
+      hasil.innerHTML = `
+        <h2>DATA PRIBADI</h2>
+        <p><b>Nama:</b> ${nama}</p>
+        <p><b>Umur:</b> ${umur} tahun</p>
+        <p><b>Berat Badan:</b> ${berat} kg</p>
+        <p><b>Alamat:</b> ${alamat}</p>
+        <p><b>No. HP:</b> ${hp}</p>
+        <p><b>No. HP Darurat:</b> ${hpDarurat}</p>
+        <p><b>No. KTP:</b> ${ktp}</p>
+        <p><b>Penyakit:</b> ${penyakit}</p>
+      `;
+    });
+  </script>
+</body>
+</html>
